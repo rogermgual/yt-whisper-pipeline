@@ -1,0 +1,174 @@
+# =============================================================================
+# Universal .gitignore — rogermgual
+# Covers: Python, Terraform, Kubernetes/Helm, Podman/Docker, homelab, editors
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+*.egg
+MANIFEST
+.pdm.toml
+.pdm-python
+__pypackages__/
+
+# uv
+.uv/
+uv.lock          # commit this if you want reproducible installs — remove from here
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb          # remove if you use notebooks intentionally
+
+# -----------------------------------------------------------------------------
+# Secrets & environment
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.crt
+*.cer
+kubeconfig
+kubeconfig.*
+service-account*.json
+*-credentials.json
+*-serviceaccount.json
+
+# -----------------------------------------------------------------------------
+# Terraform
+# -----------------------------------------------------------------------------
+.terraform/
+.terraform.lock.hcl   # commit this for reproducible provider versions — remove from here
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars             # commit terraform.tfvars.example, never the real one
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# -----------------------------------------------------------------------------
+# Kubernetes & Helm
+# -----------------------------------------------------------------------------
+kubeconfig
+*.kubeconfig
+Chart.lock           # commit this if you manage chart dependencies
+charts/              # populated by helm dependency update — usually not committed
+
+# -----------------------------------------------------------------------------
+# Podman / Docker
+# -----------------------------------------------------------------------------
+podman-compose.override.yml
+docker-compose.override.yml
+.docker/
+
+# -----------------------------------------------------------------------------
+# Temporary / scratch / spike files
+# -----------------------------------------------------------------------------
+scratch/
+tmp/
+temp/
+spike_*
+poc_*
+test_manual_*
+debug_*
+*.bak
+*.orig
+*.tmp
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+*.log
+logs/
+log/
+
+# -----------------------------------------------------------------------------
+# AI tools
+# -----------------------------------------------------------------------------
+.claude/
+claude_output/
+.aider*
+.aider.tags.cache.v*/
+.copilot/
+
+# -----------------------------------------------------------------------------
+# Editors & IDEs
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*~
+*.swo
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# OS artifacts
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+
+# -----------------------------------------------------------------------------
+# Homelab / Raspberry Pi specific
+# -----------------------------------------------------------------------------
+data/              # mounted volumes / persistent data — usually not committed
+volumes/
+backups/
+*.db               # SQLite and similar — remove if you intentionally commit a seed db
+*.sqlite
+*.sqlite3
+
+# -----------------------------------------------------------------------------
+# Misc tooling
+# -----------------------------------------------------------------------------
+.direnv/
+.envrc             # direnv config with secrets — commit a .envrc.example instead
+.vagrant/
+*.retry            # Ansible retry files
