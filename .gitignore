@@ -130,6 +130,7 @@ claude_output/
 .aider*
 .aider.tags.cache.v*/
 .copilot/
+CLAUDE.md
 
 # -----------------------------------------------------------------------------
 # Editors & IDEs
