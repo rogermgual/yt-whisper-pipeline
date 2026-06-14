@@ -1,6 +1,6 @@
 # yt-whisper-pipeline
 
-A set of independent scripts to download, split, transcribe, and curate audio from YouTube videos (including unlisted ones). Each phase is triggered manually in sequence.
+Scripts to download, split, transcribe, and curate audio from YouTube videos (including unlisted ones). Run all phases in one command with `pipeline.sh`, or trigger each phase manually.
 
 ---
 
@@ -66,32 +66,45 @@ pip install -r requirements.txt
 
 ## Workflow
 
-Session folders live **inside the repo root**. Give them any name you want. All scripts are called with `../app/` from inside the session folder.
-
 ```
-yt-whisper-pipeline/        ← repo root
-├── app/                    ← scripts live here
+yt-whisper-pipeline/
+├── app/
+│   ├── pipeline.sh         ← full pipeline (one command)
 │   ├── download.sh
 │   ├── split.sh
 │   ├── transcribe.py
 │   └── curate.py
-├── My Session/             ← you create this
-│   ├── video.mp4           ← phase 1: download
-│   ├── audio.mp3           ← phase 1: download
-│   ├── chunks/             ← phase 2: split
-│   │   ├── chunk_000.mp3
-│   │   └── chunk_001.mp3
-│   ├── transcriptions/     ← phase 3: transcribe
-│   │   ├── chunk_000.txt
-│   │   └── chunk_001.txt
-│   ├── transcription_full.txt      ← phase 4: curate
-│   └── transcription_curated.txt   ← phase 4: curate
-└── ...
+└── sessions/
+    └── VIDEO_ID/           ← created automatically per video
+        ├── video.mp4
+        ├── audio.mp3
+        ├── chunks/
+        ├── transcriptions/
+        ├── transcription_full.txt
+        └── transcription_curated.txt
 ```
 
 ---
 
-## Phase 1 — Download
+## Pipeline mode (recommended)
+
+Run all 4 phases in sequence with a single command:
+
+```bash
+./app/pipeline.sh "<YouTube_URL>"
+```
+
+- Creates `sessions/<video_id>/` automatically
+- Detects the downloaded MP3 without manual input
+- Output: `sessions/<video_id>/transcription_curated.txt`
+
+---
+
+## Manual phases
+
+Each script can also be run independently from inside a session folder.
+
+#### Phase 1 — Download
 
 ```bash
 mkdir "My Session" && cd "My Session"
@@ -102,7 +115,7 @@ Downloads both the mp4 (video) and mp3 (audio) into the current folder.
 
 ---
 
-## Phase 2 — Split
+### Phase 2 — Split
 
 ```bash
 ../app/split.sh "<file.mp3>"
@@ -112,7 +125,7 @@ Splits the mp3 into 30-minute chunks saved under `./chunks/`. Creates the folder
 
 ---
 
-## Phase 3 — Transcribe
+### Phase 3 — Transcribe
 
 ```bash
 python3 ../app/transcribe.py
@@ -126,7 +139,7 @@ Reads all `chunk_*.mp3` files from `./chunks/` and writes one `.txt` per chunk i
 
 ---
 
-## Phase 4 — Curate
+### Phase 4 — Curate
 
 ```bash
 python3 ../app/curate.py
@@ -155,8 +168,11 @@ cd yt-whisper-pipeline
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-mkdir "Week 1" && cd "Week 1"
+# Pipeline mode
+./app/pipeline.sh "https://youtu.be/VIDEO_ID"
 
+# Or manual
+mkdir "Week 1" && cd "Week 1"
 ../app/download.sh "https://youtu.be/VIDEO_ID"
 ../app/split.sh "Video Title [VIDEO_ID].mp3"
 python3 ../app/transcribe.py
