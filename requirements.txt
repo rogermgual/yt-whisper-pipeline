@@ -1,0 +1,5 @@
+# YouTube downloader
+yt-dlp
+
+# Whisper transcription (CPU-optimized reimplementation)
+faster-whisper
