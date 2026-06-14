@@ -66,7 +66,9 @@ def main():
 
         with open(out_txt, "w") as f:
             for seg in segments:
-                f.write(seg.text.strip() + "\n")
+                text = seg.text.strip()
+                print(f"  [{seg.start:6.1f}s -> {seg.end:6.1f}s]  {text}")
+                f.write(text + "\n")
 
         print(f"         -> {out_txt}")
 

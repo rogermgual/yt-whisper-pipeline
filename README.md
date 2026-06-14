@@ -66,11 +66,15 @@ pip install -r requirements.txt
 
 ## Workflow
 
-Session folders live **inside the repo root**. Give them any name you want. All scripts are called with `../scripts/` from inside the session folder.
+Session folders live **inside the repo root**. Give them any name you want. All scripts are called with `../app/` from inside the session folder.
 
 ```
 yt-whisper-pipeline/        ← repo root
-├── scripts/                ← scripts live here
+├── app/                    ← scripts live here
+│   ├── download.sh
+│   ├── split.sh
+│   ├── transcribe.py
+│   └── curate.py
 ├── My Session/             ← you create this
 │   ├── video.mp4           ← phase 1: download
 │   ├── audio.mp3           ← phase 1: download
@@ -91,7 +95,7 @@ yt-whisper-pipeline/        ← repo root
 
 ```bash
 mkdir "My Session" && cd "My Session"
-../scripts/download.sh "<YouTube_URL>"
+../app/download.sh "<YouTube_URL>"
 ```
 
 Downloads both the mp4 (video) and mp3 (audio) into the current folder.
@@ -101,7 +105,7 @@ Downloads both the mp4 (video) and mp3 (audio) into the current folder.
 ## Phase 2 — Split
 
 ```bash
-../scripts/split.sh "<file.mp3>"
+../app/split.sh "<file.mp3>"
 ```
 
 Splits the mp3 into 30-minute chunks saved under `./chunks/`. Creates the folder if it does not exist.
@@ -111,7 +115,7 @@ Splits the mp3 into 30-minute chunks saved under `./chunks/`. Creates the folder
 ## Phase 3 — Transcribe
 
 ```bash
-python3 ../scripts/transcribe.py
+python3 ../app/transcribe.py
 ```
 
 Reads all `chunk_*.mp3` files from `./chunks/` and writes one `.txt` per chunk into `./transcriptions/`.
@@ -125,7 +129,7 @@ Reads all `chunk_*.mp3` files from `./chunks/` and writes one `.txt` per chunk i
 ## Phase 4 — Curate
 
 ```bash
-python3 ../scripts/curate.py
+python3 ../app/curate.py
 ```
 
 Reads all `chunk_*.txt` files from `./transcriptions/`, merges them, and runs a cleaning pipeline:
@@ -153,8 +157,8 @@ pip install -r requirements.txt
 
 mkdir "Week 1" && cd "Week 1"
 
-../scripts/download.sh "https://youtu.be/VIDEO_ID"
-../scripts/split.sh "Video Title [VIDEO_ID].mp3"
-python3 ../scripts/transcribe.py
-python3 ../scripts/curate.py
+../app/download.sh "https://youtu.be/VIDEO_ID"
+../app/split.sh "Video Title [VIDEO_ID].mp3"
+python3 ../app/transcribe.py
+python3 ../app/curate.py
 ```
